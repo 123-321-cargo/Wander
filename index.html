@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>漫步島 Wander</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><span class="brand-mark">✳</span><div><h1>漫步島 <span>Wander</span></h1><p>慢慢走，慢慢認識每一個生命。</p></div></div><div class="tools collection-tools"><div id="petBadges" class="pet-badges" hidden aria-label="已領養的虛擬夥伴"><div id="dogBadge" class="pet-badge" hidden><canvas width="80" height="80" aria-hidden="true"></canvas><span>雪毛</span></div><div id="frogBadge" class="pet-badge" hidden><canvas width="80" height="80" aria-hidden="true"></canvas><span id="frogBadgeName">梨子</span></div><div id="duckBadge" class="pet-badge" hidden><canvas width="80" height="80" aria-hidden="true"></canvas><span>鴨桃</span></div></div><div class="tool-row"><div id="photoStrip" hidden aria-label="照片"></div><button id="cameraTool" class="camera-tool" hidden aria-label="拍照">📷</button><button id="mapTool" class="folded-map" hidden aria-label="開啟折疊地圖"><i></i><i></i><i></i><b id="mapCount">0</b><span>地圖</span></button><button id="cardTool" class="pill" aria-label="開啟集章卡">✿ <span>集章卡</span><b id="stampCount">0/6</b></button><button id="rewardTool" class="pill" hidden aria-label="查看紀念禮物">🎁</button></div></div></header>
+<main class="stage" id="stage">
+  <div id="artWorld" aria-label="漫步島 2.5D 場景">
+    <div id="mapArt" class="map-art"><img id="mapImage" src="assets/map.webp" alt="由中央遊客中心與五座動物小島組成的漫步島" draggable="false"><div id="islandLayers" class="island-layers" aria-label="島嶼互動區"></div></div>
+    <div id="visitorArt" class="visitor-art" hidden><div class="visitor-backdrop"></div><div class="visitor-set"><img class="visitor-house" src="assets/visitor.webp" alt="木屋遊客中心"><div class="guide-art" id="guideArt" data-face="idle"><img class="guide-arm" src="assets/arm.webp" alt=""><img class="guide-body" src="assets/guide-base.webp" alt="導覽員"><svg class="face-art" viewBox="0 0 520 640" aria-hidden="true"><g id="faceEyes"></g><g id="faceMouth"></g></svg></div><div class="counter"><div class="counter-top"><span class="map-book">Wander</span><span class="stamp-book">集章卡</span></div><div class="counter-front"><span>✳ 遊客中心</span></div></div></div></div>
+    <div id="animalArt" class="animal-art" hidden><img id="animalImage" alt="動物區域的微縮場景"></div>
+  </div>
+  <div class="scene-top"><div class="location"><small>WANDER / 目前位置</small><strong id="location">大地圖</strong></div><div id="hint" class="hint">選一個地方，開始散步吧！</div></div>
+  <div id="labels" class="labels"></div>
+  <div id="guideHit" hidden><button id="guideButton" aria-label="與遊客中心導覽員說話"><span>✦ 點我！ ✦</span></button></div>
+  <div id="dialogue" class="dialogue" hidden>
+    <div class="speaker"><span class="speaker-dot"></span> <span id="speakerName">遊客中心導覽員</span></div>
+    <button id="speech" class="speech" aria-label="繼續對話"><span id="speechText"></span><span id="nextTriangle" class="triangle">▼</span></button>
+    <div id="choices" class="choices" hidden></div><div id="choiceHint" class="choice-hint" role="status"></div>
+  </div>
+  <button id="back" class="back pill" hidden>← 返回大地圖</button>
+  <section id="dogUI" hidden aria-label="薩摩耶區互動">
+  <div id="dogInstruction" role="status"></div>
+  <div id="dogMood" hidden><span>心情值</span><div class="mood-track"><i id="dogMoodFill"></i></div><strong id="dogMoodNumber">0%</strong></div>
+  <div id="dogFood" hidden><button id="meatTreat" aria-label="按住肉泥拖曳至雪毛嘴邊"><span class="treat-cap"></span><span class="treat-package">肉泥 <span>✿</span></span></button><small id="foodCaption">按住拖曳</small></div>
+  <div id="dogDragTreat" hidden aria-hidden="true">肉泥</div><div id="dogHand" hidden aria-hidden="true"></div>
+  <div id="dogCardAnim" hidden><div class="dog-card-paper"><strong>漫步島集章卡</strong><div id="dogCardCells"></div><span id="dogCardMark"></span></div><small id="dogCardText"></small></div>
+  <div id="dogDialogue" hidden><div id="dogSpeaker">薯莉</div><button id="dogSpeech" aria-label="繼續對話"><span id="dogText"></span><span id="dogNext">▼</span></button><div id="dogChoices"></div></div>
+  <div id="dogAccess"><button id="dogAction" class="pill" hidden></button></div>
+</section>
+<section id="frogUI" hidden aria-label="角蛙區互動">
+  <div id="frogInstruction" role="status"></div>
+  <div id="frogMood" hidden><span>心情值</span><div class="mood-track"><i id="frogMoodFill"></i></div><strong id="frogMoodNumber">0%</strong></div>
+  <div id="frogFood" hidden><button id="frogPellet" aria-label="按住飼料拖曳至梨子嘴邊"><span class="pellet-ball"></span><span>飼料</span></button><small id="frogFoodCaption">按住拖曳</small></div>
+  <div id="frogDragTreat" hidden aria-hidden="true">飼料</div><div id="frogHand" hidden aria-hidden="true"></div>
+  <div id="frogCardAnim" hidden><div class="frog-card-paper"><strong>漫步島集章卡</strong><div id="frogCardCells"></div><span id="frogCardMark"></span></div><small id="frogCardText"></small></div>
+  <div id="frogDialogue" hidden><div id="frogSpeaker">花莉</div><button id="frogSpeech" aria-label="繼續對話"><span id="frogText"></span><span id="frogNext">▼</span></button><div id="frogChoices"></div></div>
+  <div id="frogAccess"><button id="frogAction" class="pill" hidden></button></div>
+</section>
+<section id="extraUI" hidden aria-label="動物區互動">
+<div id="extraInstruction" role="status"></div>
+<div id="extraMood" hidden><span>心情值</span><div class="mood-track"><i id="extraMoodFill"></i></div><strong id="extraMoodNumber">0%</strong></div>
+<div id="extraFood" hidden><button id="extraPellet" aria-label="拖曳食物"><span class="extra-food-icon"></span><span id="extraFoodName"></span></button><small>按住拖曳</small></div>
+<div id="extraDrag" hidden aria-hidden="true"></div><div id="extraHand" hidden aria-hidden="true"></div>
+<div id="extraDialogue" hidden><div id="extraSpeaker"></div><button id="extraSpeech" aria-label="繼續對話"><span id="extraText"></span><span id="extraNext">▼</span></button><div id="extraChoices"></div></div>
+<div id="extraActions" hidden></div><button id="extraFallback" class="pill" hidden></button>
+</section>
+<div id="globalCardAnim" hidden><div class="global-card-paper"><strong>漫步島集章卡</strong><div id="globalCardCells"></div><span id="globalCardPunch" hidden></span></div><small id="globalCardText"></small></div>
+<div id="animalPanel" class="animal-panel" hidden></div>
+  <div class="scene-bottom" id="mapFooter"><span>✳ 五種生活環境 · 一座島</span><span id="renderMode">2.5D · 可點擊探索</span></div>
+</main>
+<footer class="footer"><span>WANDER FIELD NOTES</span><span>每一次相遇，都值得被好好認識。</span><button id="reset" class="quiet">重新開始</button></footer>
+</div>
+<dialog id="inventory"><div class="modal-head"><h2 id="inventoryTitle"></h2><button id="closeInventory" class="pill" aria-label="關閉">✕</button></div><div id="inventoryBody"></div></dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+<script src="vendor/three.min.js"></script><script src="scene.js"></script><script src="guide-model.js"></script><script src="world3d.js"></script><script src="dog-world.js"></script><script src="dog-zone.js"></script><script src="frog-world.js"></script><script src="frog-zone.js"></script><script src="extra-world.js"></script><script src="extra-zone.js"></script><script src="collection.js"></script><script src="script.js"></script>
+</body></html>
